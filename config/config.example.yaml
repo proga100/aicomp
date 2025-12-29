@@ -1,0 +1,128 @@
+# AI Plugin Company Configuration
+# Copy this to config.yaml and fill in your API keys
+
+# AI Model Configuration
+ai_models:
+  primary:
+    provider: "anthropic"
+    model: "claude-sonnet-4-5-20250929"
+    api_key: "YOUR_ANTHROPIC_API_KEY"
+    max_tokens: 8000
+    temperature: 0.7
+
+  secondary:
+    provider: "openai"
+    model: "gpt-4o"
+    api_key: "YOUR_OPENAI_API_KEY"
+    max_tokens: 4000
+    temperature: 0.7
+
+  cost_optimization:
+    provider: "openai"
+    model: "gpt-4o-mini"
+    api_key: "YOUR_OPENAI_API_KEY"
+    max_tokens: 2000
+    temperature: 0.5
+
+# Market Research Configuration
+market_research:
+  enabled: true
+  frequency: "daily"  # daily, weekly
+  sources:
+    wordpress_org:
+      enabled: true
+      api_url: "https://api.wordpress.org/plugins/info/1.2/"
+
+    google_trends:
+      enabled: true
+      api_key: "YOUR_GOOGLE_API_KEY"
+      geo: "US"
+
+    reddit:
+      enabled: true
+      client_id: "YOUR_REDDIT_CLIENT_ID"
+      client_secret: "YOUR_REDDIT_CLIENT_SECRET"
+      user_agent: "AIPluginCompany/1.0"
+      subreddits:
+        - "Wordpress"
+        - "WordpressPlugins"
+        - "ProWordPress"
+        - "webdev"
+
+    twitter:
+      enabled: false
+      bearer_token: "YOUR_TWITTER_BEARER_TOKEN"
+      keywords:
+        - "wordpress plugin"
+        - "wordpress need"
+        - "wordpress missing"
+
+    google_search:
+      enabled: true
+      api_key: "YOUR_GOOGLE_API_KEY"
+      search_engine_id: "YOUR_SEARCH_ENGINE_ID"
+
+# Opportunity Scoring Configuration
+opportunity_scoring:
+  weights:
+    market_size: 0.25
+    competition: 0.20
+    technical_feasibility: 0.20
+    revenue_potential: 0.25
+    development_time: 0.10
+
+  thresholds:
+    minimum_score: 7.0  # Out of 10
+    high_priority: 8.5
+
+# Development Configuration
+development:
+  enabled: false  # Will enable in Phase 2
+  local_environment: "docker"
+  wordpress_version: "latest"
+  php_version: "8.2"
+  testing:
+    unit_tests: true
+    integration_tests: true
+    security_scan: true
+  code_standards: "WordPress"
+
+# Dashboard Configuration
+dashboard:
+  enabled: true
+  host: "localhost"
+  port: 5000
+  debug: true
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/aicomp.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Database Configuration
+database:
+  type: "sqlite"
+  path: "data/aicomp.db"
+
+# Notification Configuration (optional)
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    from_email: "your-email@gmail.com"
+    password: "YOUR_EMAIL_PASSWORD"
+    to_email: "ceo@yourcompany.com"
+
+  slack:
+    enabled: false
+    webhook_url: "YOUR_SLACK_WEBHOOK_URL"
+
+# Rate Limiting (to avoid API overuse)
+rate_limits:
+  anthropic_requests_per_minute: 50
+  openai_requests_per_minute: 60
+  google_requests_per_day: 100
+  reddit_requests_per_minute: 60

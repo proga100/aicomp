@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Plugin Company - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .opportunities-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .opportunity-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+
+        .opportunity-card:hover {
+            transform: translateX(5px);
+        }
+
+        .priority-very-high { border-left-color: #10b981; }
+        .priority-high { border-left-color: #3b82f6; }
+        .priority-medium { border-left-color: #f59e0b; }
+        .priority-low { border-left-color: #ef4444; }
+
+        .opp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .opp-category {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .opp-score {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .score-very-high { color: #10b981; }
+        .score-high { color: #3b82f6; }
+        .score-medium { color: #f59e0b; }
+        .score-low { color: #ef4444; }
+
+        .opp-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .plugin-ideas {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .idea-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .idea-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: #555;
+        }
+
+        .idea-item:last-child {
+            border-bottom: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: #666;
+            margin: 20px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Plugin Company</h1>
+            <p class="subtitle">Autonomous WordPress Plugin Development Dashboard</p>
+            <button class="refresh-btn" onclick="loadData()">🔄 Refresh Data</button>
+        </header>
+
+        <div id="lastUpdated" class="last-updated"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Opportunities Evaluated</div>
+                <div class="stat-value" id="totalEvaluated">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Passed Threshold</div>
+                <div class="stat-value" id="passedThreshold">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Very High Priority</div>
+                <div class="stat-value" id="veryHighCount">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">High Priority</div>
+                <div class="stat-value" id="highCount">-</div>
+            </div>
+        </div>
+
+        <div class="opportunities-section">
+            <h2 class="section-title">🎯 Top Plugin Opportunities</h2>
+            <div id="opportunitiesList">
+                <div class="loading">Loading opportunities...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadData() {
+            loadStats();
+            loadOpportunities();
+        }
+
+        function loadStats() {
+            fetch('/api/stats')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('totalEvaluated').textContent = data.total_evaluated || 0;
+                    document.getElementById('passedThreshold').textContent = data.passed_threshold || 0;
+                    document.getElementById('veryHighCount').textContent = data.priority_counts['VERY HIGH'] || 0;
+                    document.getElementById('highCount').textContent = data.priority_counts['HIGH'] || 0;
+
+                    if (data.last_updated) {
+                        const date = new Date(data.last_updated);
+                        document.getElementById('lastUpdated').textContent =
+                            `Last updated: ${date.toLocaleString()}`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading stats:', error);
+                });
+        }
+
+        function loadOpportunities() {
+            fetch('/api/latest_research')
+                .then(response => response.json())
+                .then(data => {
+                    const opportunities = data.scoring?.opportunities || [];
+                    displayOpportunities(opportunities);
+                })
+                .catch(error => {
+                    document.getElementById('opportunitiesList').innerHTML =
+                        `<div class="error">Error loading opportunities: ${error.message}<br>
+                        Please run market research first: python scripts/run_market_research.py</div>`;
+                });
+        }
+
+        function displayOpportunities(opportunities) {
+            const container = document.getElementById('opportunitiesList');
+
+            if (opportunities.length === 0) {
+                container.innerHTML = '<p class="loading">No opportunities found. Run market research to discover opportunities!</p>';
+                return;
+            }
+
+            container.innerHTML = opportunities.slice(0, 10).map((opp, index) => {
+                const priority = opp.priority.toLowerCase().replace(' ', '-');
+                const score = opp.total_score;
+                const scoreClass = score >= 8.5 ? 'very-high' : score >= 7.5 ? 'high' : score >= 6.5 ? 'medium' : 'low';
+
+                const ideas = opp.plugin_ideas || [];
+                const ideasHtml = ideas.length > 0 ? `
+                    <div class="plugin-ideas">
+                        <div class="idea-title">💡 Plugin Ideas</div>
+                        ${ideas.map(idea => `<div class="idea-item">${idea}</div>`).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="opportunity-card priority-${priority}">
+                        <div class="opp-header">
+                            <div class="opp-category">#${index + 1} ${opp.category}</div>
+                            <div class="opp-score score-${scoreClass}">${score.toFixed(1)}/10</div>
+                        </div>
+                        <div class="opp-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Priority:</span> ${opp.priority}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Competition:</span> ${opp.competition_level}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Plugins in Category:</span> ${opp.plugin_count}
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Gaps Found:</span> ${opp.gaps_found || 0}
+                            </div>
+                        </div>
+                        ${ideasHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load data on page load
+        loadData();
+
+        // Auto-refresh every 60 seconds
+        setInterval(loadData, 60000);
+    </script>
+</body>
+</html>
