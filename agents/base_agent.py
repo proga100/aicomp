@@ -5,6 +5,7 @@ Base Agent Class - Foundation for all AI agents in the system
 import os
 import yaml
 import logging
+import time
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 from abc import ABC, abstractmethod
@@ -151,6 +152,14 @@ class BaseAgent(ABC):
                 raise ValueError(f"Unknown provider: {provider}")
 
             self.logger.debug(f"LLM call successful ({model_name})")
+
+            # Rate limiting: Add delay to avoid quota issues
+            # Gemini free tier: 15 RPM, so wait 4 seconds between calls
+            if provider == "google":
+                time.sleep(4)
+            else:
+                time.sleep(1)
+
             return result
 
         except Exception as e:
