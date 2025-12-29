@@ -78,7 +78,7 @@ def main():
             agent_name="OpportunityScorer",
             task_params={
                 "opportunities": research_result.get("opportunities", []),
-                "threshold": 7.0
+                "threshold": 5.0  # Lowered from 7.0 to see more results
             },
             priority=9
         )
