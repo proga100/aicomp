@@ -10,6 +10,7 @@ from typing import Dict, Any, List, Optional
 from abc import ABC, abstractmethod
 from anthropic import Anthropic
 from openai import OpenAI
+import google.generativeai as genai
 
 # Configure logging
 logging.basicConfig(
@@ -62,6 +63,13 @@ class BaseAgent(ABC):
                 clients['openai'] = OpenAI(api_key=openai_key)
                 self.logger.info("OpenAI client initialized")
 
+        # Initialize Google Gemini
+        if gemini_key := self.config.get('ai_models', {}).get('gemini', {}).get('api_key'):
+            if gemini_key != "YOUR_GEMINI_API_KEY":
+                genai.configure(api_key=gemini_key)
+                clients['gemini'] = genai
+                self.logger.info("Gemini client initialized")
+
         if not clients:
             self.logger.warning("No AI clients initialized. Please configure API keys.")
 
@@ -80,7 +88,7 @@ class BaseAgent(ABC):
 
         Args:
             prompt: The user prompt
-            model: "primary" (Claude), "secondary" (GPT-4), or "cost_optimization" (GPT-4-mini)
+            model: "primary", "secondary", "gemini", or "cost_optimization"
             system_prompt: Optional system prompt
             temperature: Optional temperature override
             max_tokens: Optional max tokens override
@@ -122,6 +130,22 @@ class BaseAgent(ABC):
                     max_tokens=tokens
                 )
                 result = response.choices[0].message.content
+
+            elif provider == "google":
+                # Combine system prompt with user prompt for Gemini
+                full_prompt = prompt
+                if system_prompt:
+                    full_prompt = f"{system_prompt}\n\n{prompt}"
+
+                gemini_model = self.clients['gemini'].GenerativeModel(model_name)
+                response = gemini_model.generate_content(
+                    full_prompt,
+                    generation_config=genai.types.GenerationConfig(
+                        temperature=temp,
+                        max_output_tokens=tokens
+                    )
+                )
+                result = response.text
 
             else:
                 raise ValueError(f"Unknown provider: {provider}")
